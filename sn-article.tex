@@ -1,0 +1,1612 @@
+\href{}{}%Version 3 October 2023
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%======================================================%%
+%% to compile with pdflatex/xelatex use pdflatex option %%
+%%======================================================%%
+
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-vancouver.bst, sn-chicago.bst%  
+ 
+%%\documentclass[sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+%%\documentclass[sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style 
+%%\documentclass[sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[sn-vancouver,Numbered]{sn-jnl}% Vancouver Reference Style
+%%\documentclass[sn-apa]{sn-jnl}% APA Reference Style 
+\documentclass[sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+%%%%
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[Idiographic Computational Modelling for Well-being Using Smart Rings]{Idiographic Computational Modelling for Well-being Using Smart Rings}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+\author*[1,2]{\fnm{Casper} \sur{Hesp}}\email{c.hesp@uva.nl}
+
+\author[1]{\fnm{Richard} \sur{Ridderinkhof}}
+%\equalcont{These authors contributed equally to this work.}
+
+\affil*[1]{\orgdiv{Department of Developmental Psychology}, \orgname{University of Amsterdam}, \orgaddress{ \city{Amsterdam}, \postcode{1098 XH}, \country{The Netherlands}}}
+
+\affil[2]{\orgdiv{Wellcome Centre for Human Neuroimaging}, \orgname{University College London}, \orgaddress{\street{Queen Square}, \city{London}, \country{United Kingdom}}}
+
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{This study investigates individual well-being through the lense of idiographic computational modelling, focusing on the unique impact of various lifestyle choices on mental and physical health. Over a month, ten participants wore smart (Oura) rings, which continuously monitored heart rate, physical activity (measured in Metabolic Equivalent of Task, or MET), and sleep patterns, while also providing bi-daily self-reports of their affective states. To demonstrate the degree of personalisation, different participants additionally reported on particular lifestyle choices such as screen time, work habits, physical activity, or substance use. We constructed generative models for each participant that could explain the temporal dynamics of their affect and behavioural states. Our analysis serves to demonstrate the feasibility of modelling individualized patterns based on (neuro)psychological theories, incorporating the mechanistic effects of various lifestyle choices on participants' well-being. The study underscores the value of idiographic research in psychology, highlighting a promising direction for clinical practice and future research. By tailoring interventions to individual patterns and preferences, we can develop more personalised and effective strategies for enhancing well-being.}
+
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+
+\keywords{individual well-being, idiographic approach, lifestyle choices, mental health, physical health, substance use, screen time, work habits, exercise patterns, computational modelling}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+Wellbeing studies are a multifaceted field dedicated to exploring the myriad factors that influence the quality of life of individuals and communities. By integrating perspectives from psychology, public health, sociology, economics, and environmental studies, researchers aim to unravel the complex tapestry of elements that contribute to a person's overall state of wellbeing. These studies not only provide insights into the human condition but also serve as a foundation for policies and practices that promote health, happiness, and prosperity.
+
+In our ongoing research, we have broadened the scope of investigation to encompass a more comprehensive understanding of wellbeing, incorporating a variety of supplementary variables that reflect the diverse experiences of our participants. Each participant is equipped with an Oura ring, a state-of-the-art wearable device that captures physiological data such as heart rate, screen use, experience of stress levels measured in Metabolic Equivalent of Task (MET), and sleep patterns. These objective measures are complemented by bi-daily affective self-reports, providing a rich, nuanced picture of each individual's wellbeing.
+
+While the initial phase of our study focused on the interplay between substance use and affect, we have since applied our methodology to examine the impact of other lifestyle factors. These include screen use, which has become an integral yet often scrutinized part of modern life; the effects of working overtime, a common occurrence with potential implications for stress and work-life balance; and the role of physical activity, a well-established determinant of health and wellbeing.
+
+For instance, in examining screen use among three of our participants, we seek to understand how digital interactions influence mood and stress levels, potentially offering insights into optimal patterns of technology engagement. Similarly, by analyzing the experiences of individuals who frequently work overtime, we aim to assess the toll that extended work hours may take on physical and psychological health, as well as social relationships. Lastly, by monitoring physical activity, we can quantify its benefits and identify the most effective types and amounts of exercise for enhancing wellbeing.
+
+As we continue to collect and analyze data, our study will contribute to a more holistic understanding of wellbeing by considering the varied influences of modern lifestyles. Our findings will not only enrich academic discourse but also have practical implications, guiding individuals in making informed choices about their daily habits and aiding policymakers and organizations in crafting initiatives that foster a healthier, more balanced society.
+
+This expanded approach to wellbeing research underscores the intricate interplay between personal behaviors, environmental factors, and subjective experiences. By embracing this complexity, we can better equip ourselves to enhance the wellbeing of individuals and communities alike. Wellbeing studies encompass various research areas that focus on understanding and improving the quality of life and overall well-being of individuals and communities. These studies often draw from a range of disciplines, including psychology, public health, sociology, economics, and environmental studies. 
+
+\subsection{Lifestyle choices and (mental) health: context-dependent, dynamic, heterogeneous, non-linear}
+%%% screen use intro (explains complexity)
+%%% overtime (explains complexity)
+%%% physical activity (explains complexity)
+%%% substance use:
+Over the past thirty years, attitudes concerning the use of cannabis have shifted
+dramatically towards more positive views \citep{Ferland2020}, along with rapidly
+changing sociopolitical perceptions, including cannabis legalization for both medical
+and recreational purposes \citep{Leung2020}, increased social acceptability of cannabis
+and decreased perceptions of harm \citep{Lowry2020}. With tobacco and alcohol,
+cannabis is one of the most consumed psychoactive substances worldwide \citep{Melchior2019} and this rate is accelerating in areas that have legalized recreational use
+\citep{Lowry2020}. In light of this, the relevance of investigating the effects of
+cannabis use is apparent.
+
+Cannabinoids are the psychoactive compounds found within the cannabis plant.
+The two most researched cannabinoids are delta-9 tetrahydrocannabinol (THC),
+supposedly responsible for the “high” associated with cannabis use, and cannabidiol
+(CBD), a non-intoxicating constituent known for its relaxing effects \citep{Babson2017}. The development of synthetic cannabinoids for medical use has led to the finding
+that higher CBD proportions and lower THC are associated with better therapeutic
+outcomes \citep{Cuttler2018}. However, the non-medical cannabis market is
+dominated by high THC cannabis and, as the THC concentrations in recreational plants
+increase, so does the risk of developing a substance disorder \citep{Ferland2020}.
+Beyond the acute intoxication effects of cannabis, the activation of cannabinoid
+receptors promotes the development of cannabis use disorders (CUDs) via alterations of
+neural systems regulating cognition, memory, reward, mood, and stress sensitivity (for a
+review of the neurobiological underpinnings of CUD, see \citep{Ferland2020}.
+Nowadays, about 30% of cannabis users meet the DSM/ICD diagnostic criteria for
+some type of CUDs \citep{Leung2020}, although this high index can be better
+attributed to the high prevalence of cannabis use rather than to a high addiction liability
+\citep{Ferland2020}. On a population level, some consistent overall effect sizes
+have been found in longitudinal studies regarding the effects of cannabis use, such as an
+increased risk of a psychotic outcome \citep{Moore2007}; \citep{Hindley2020} or
+reduced cognitive functioning in frequent users \citep{Scott2018}. However, due to
+complex heterogeneous environmental and genetic factors, the health consequences of
+cannabis on an individual level vary greatly and the direction of causality between
+cannabis and its associated risks to develop neural and cognitive impairment has not
+been conclusively ascertained \citep{Ferland2020}. Population studies are
+insufficient in their lack of consideration of the individual differences regarding specific
+situational and internal backgrounds, which precludes their utility both in clinical
+psychology, for the development of successful prevention and treatment plans, and in
+research, for disentangling the complex forces that play a role in cannabis use
+(Toomela, 2007).
+
+\subsection{The Role of Affect in Substance Use}
+The development and maintenance of problematic use have been linked to a
+series of factors related to the experience of affect, including frequent and intense
+negative emotions, aversive reactions to emotional experiences, and efforts to mitigate
+or avoid emotional experiences (for a review, see \citep{McHugh2019}).
+Substances are characterized by their engagement in reward pathways in the brain, as
+conceptualized by the Affective Motivational Model of Substance Use \citep{Baker2004}; \citep{Cooper2016}, which states that substances can be used to heighten positive
+affect (PA), and therefore be positively reinforcing, or to provide rapid relief of stress
+and negative affect (NA), and be negatively reinforcing (see Figure~\ref{figure1}). Along the lines of
+this theory, empirical research has found that these reinforcement mechanisms may vary
+depending on the type of substance and the frequency of use (e.g. Thornton et al.,
+2012\footnotemark[1]
+; Wycoff et al., 2018\footnotemark[2]).
+
+\footnotetext[1]{Thornton et al. (2012) found in a combination of five randomized controlled trials [N= 976 (59.9\% males) that
+\% ranged from 15 to 73 years, and had either a diagnosis of a psychotic disorder (46\%) or depression (54\%)] that the
+main motivation to use cannabis was an increase in PA, whereas NA reduction tended to be their primary reason for
+tobacco and alcohol use.}
+\footnotetext[2]{Wycoff and colleagues (2018) found that positive subjective effects are most relevant in the initiation and
+progression to regular drug use, while negative reinforcement becomes increasingly salient at higher and more
+frequent levels of use.}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figure1.png}
+\caption{Affective Motivational Model of Substance Use: substance use is sustained by positive and
+negative reinforcement mechanisms of positive affect (PA) and negative affect (NA), respectively.}\label{figure1}
+\end{figure}
+
+A key assumption of the motivational perspective is that substance use is
+characterized by qualitatively different behavioral and affective styles because it is
+driven by distinct underlying dispositions, needs, and environmental cues \citep{Cooper2016}. Similarly, it accounts for the subjective component of substance craving patterns
+(for a more detailed depiction of craving, see Appendix A). This is particularly relevant
+because it surmises tailoring interventions to the specific processes that underlie
+substance use for different individuals. Moreover, the affective motivational perspective
+can be seen as an umbrella theory under which other substance use models are nested.
+Among these models, the Self-Medication Model (Khantzian, 1985, 1997, 2003, as
+cited in Bujarski et al., 2012; Broman et al., 2020) explores the relationship between
+substance (ab)use and mental illness or psychological problems. It maintains that (1)
+substance use relieves perceived emotional strain, and (2) there is
+psychopharmacological specificity in an abuser’s drug preference \citep{Broman2020}.
+Furthermore, the model proposes that individuals who self-medicate through substance
+use tend to have higher NA and mood instability levels, which underlines the
+motivational and affective individual differences that concern substance use. 
+\subsection{Affect and Cannabis Use}
+
+The most frequently endorsed reasons for recreational and medical cannabis
+use are mood regulation purposes of increasing PA and reducing NA \citep{Cuttler2018} or, as conceptualized by the Circumplex Model of Affect \citep{Russel1980},
+maximising affective valence. Wycoff and colleagues (2018) reviewed 19 Ecological
+Momentary Assessment (EMA) studies examining the relations between cannabis use
+and affect and found equivocal evidence for both clinical and non-clinical samples. For
+the psychiatric population, cannabis use decreased momentary general NA and anger
+across studies, which agrees with the Self-Medication Model. However, the results were
+mixed regarding the relationship between cannabis use and PA or other types of NA,
+such as sadness or depression. Unlike anger, sadness and depression are low arousal
+types of NA \citep{Russel1980}, which suggests that cannabis use might not only be related
+to affective valence, but also to the arousal component of affect. The findings for nonclinical samples were also mixed for all emotional states. This incongruence can be
+explained by the methodological and sampling heterogeneity of the studies included in
+the review, and by the fact that EMA data are often not homogeneous enough for grouplevel analyses. In line with the motivational perspective, the conflicting findings from
+momentary level analyses indicate a vast inter-individual diversity of (perceived) effects
+of cannabis use. 
+
+Concerning the relationship between cannabis use and the arousal component
+of affect, more than two-thirds of daily cannabis users report using cannabis to relax or
+relieve tension, stress, and anxiety (i.e. high arousal types of NA). Cuttler and colleagues (2018) found that medical cannabis users perceived a 58% reduction in
+anxiety and stress following cannabis use.\footnotemark[3]{} However, they did not control for
+expectation effects, which might bias the perceived effects of cannabis. Furthermore,
+the subjective effects of cannabis may not always have a straightforward association
+with biological effects. \citep{DeAngelis2020} examined the impact of chronic
+cannabis use on subjective (PA, stress, anxiety, cannabis craving) and cardiovascular
+responses (blood pressure, heart rate, arterial pressure) to acute stress.\footnotemark[4]{}
+\footnotetext[3]{Multilevel modeling of 11,953 tracked sessions of cannabis inhalation, which provides a naturalistic account of
+perceived changes in symptoms of depression, anxiety, and stress as a function of dose and concentration of THC and
+CBD}
+
+\footnotetext[4]{Quasi-experimental design (N=79, 45 cannabis users) in which subjective states and cardiovascular measures were
+obtained during rest and in response to acute stress challenges.}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+While they did
+not find a significant effect on cannabis users’ cardiovascular stress responses compared
+to non-users, they did find a blunted positive and negative affective stress response.
+That is, the subjective arousal component of affect was lower on cannabis users’
+response to acute stress. Although they used a quasi-experimental design and the causal
+direction of the relationship cannot be determined, their study suggests the association
+between chronic cannabis use and subjective emotional dysregulation both in terms of
+arousal and valence. 
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figure2.png}
+\caption{Model of the ways in which cannabis use, craving, and valence and arousal components of affect
+influence each other in circular, bidirectional ways. The right panel accounts for a more detailed explanation of these
+relationships.}\label{figure2}
+
+\end{figure}
+
+
+\subsection{An Idiographic Approach}
+This research paper aimed to explore the connections between cannabis use,
+craving, affect (valence and arousal), and sleep patterns. Figure 2 summarizes the
+bidirectional, circular nature of the relationships between these variables. To empirically
+research such complex, dynamic interactions, idiographic approaches are the most
+adequate. Idiographic approaches consist of within-individual data collection and
+analysis over time, allowing researchers to infer causal relations from non-ergodic
+processes at a group level (Hamaker et al., 2005). Group-level ergodicity is the feature
+under which an analysis of interindividual variation yields the same results as
+intraindividual variation, and cognitive, affective, and behavioral psychological
+constructs rarely meet the conditions for ergodicity \footnotemark[5]{}
+(Molenaar \& Campbell, 2009). As
+discussed above, the variables of interest for this study do not. Substance use craving
+intensity and substance use frequency exhibit substantial intraindividual day-to-day
+variability (Zheng et al., 2013; Wycoff et al., 2018). Similarly, affect and stress patterns
+encompass large heterogeneity within and across individuals (Lydon-Staley et al.,
+2016).  Clearly, these phenomena emerge heterogeneously and dynamically, and their
+within-person variability is not adequately represented in nomothetic studies.\footnotemark[6]{} 
+(Hamaker
+et al., 2005).
+\footnotetext[5]{The two main conditions for ergodicity are (1) homogeneity (each subject in the population has to obey the same
+statistical model) and (2) stationarity (a variable should have constant statistical characteristics in time) (Molenaar &
+Campbell, 2009).}
+
+\footnotetext[6]{Nomothetic studies consist of group-level analyses, and laboratory and EMA designs are often nomothetic
+(Hamaker, 2005).}
+
+
+
+
+
+
+
+
+In idiographic approaches, data are sampled through repeated
+measurement of a fixed set of variables for each individual, yielding “within-person”
+patterns, each individually unique, that test rather than assume that each individual will
+have similar relations between variables \citep{Conner2009}. The idiographic method
+is thus more adequate to investigate non-ergodic and dynamic processes operating at the individual’s level, which is particularly relevant for clinical psychology in the
+development of tailored treatments.
+Agent-based modeling is a tool that serves to understand processes and
+structures involved in complex problems by identifying high leverage points in the
+system \citep{Auchincloss2015}, which can serve as promising targets for
+therapeutic interventions. In such dynamical models, hypothesized mechanisms specify
+a system of connected components that influence one another \citep{Hesp2019}. Dynamical models can predict how variables relate to each other at various timescales
+and test causality hypotheses because they yield detailed predictions regarding timeseries data \citep{Auchincloss2015}. Close examination of associations between
+the action of the substance, the specifics of affective states, and the substance’s
+availability at a daily level can highlight how daily risks accumulate and pose
+difficulties over time. Indeed, in an idiographic examination of young adults in
+substance use disorder recovery, Zheng and colleagues (2013) found substantial
+interindividual differences in the patterns of relationships between substance use
+craving and NA. Their results showed that NA was a cause of craving only for some of
+the participants. They found different clusters in the relationship between craving and
+NA patterns for different people, which underlines how group-level analyses can be
+misleading and inadequate to fully understand the underlying mechanisms. 
+
+\subsection{The Present Study}
+In the present study, an idiographic approach was employed to delve into the
+research question of how cannabis use relates to daily patterns of affect and stress. Two
+in-depth N=1 investigations were carried out on two separate regular cannabis users.
+Both physiological data and self-report measures concerning their substance use,
+craving, affect, and stress were recorded every day for a month. The recorded data was then individually tested against a generative agent-based model. After two weeks of
+baseline data collection, the participants received non-obligatory suggestions to reduce
+or stop their cannabis use. Given that all the measured variables were intertwined, a
+change in cannabis use would alter the patterns between the other variables, therefore
+validating the comparison of the model both with more and less cannabis use.
+Furthermore, the use of an intervention sets a precedent to use the extensive collection
+of data and specific insights obtained through the idiographic method for psychiatric
+and therapeutic purposes.
+
+Although the strength of the relationships in the model can be adjusted for each
+participant to account for interindividual differences, due to time constraints, the present
+study used a generic parameterization of the model in order to demonstrate how to apply
+a generative model to empirical data. To do so, two variants of the model were
+constructed: a manipulated cannabis-use-informed one (Ha) and a general one (H0).
+Both were hypothesized to predict patterns that matched the data, but the match was
+expected to be different. When comparing the models, the less cannabis was integrated
+into someone’s life, a bigger change was expected, as cannabis use is likely to affect
+more the daily patterns of an individual that only consumes occasionally compared to an
+individual that has cannabis integrated in their daily routine. Because one of the
+participants consumed less cannabis than the other, more change was expected for her
+than for the other. Additionally, to demonstrate the model’s potential to depict
+individualized knowledge and in line with the Affective Motivational model and
+previous research described above. an exploratory correlational analysis was performed
+on the recorded data concerning substance use patterns and the model’s predictions of
+arousal and stress. These associations were expected to vary substantially between the
+two participants.
+
+\section{Methods}\label{sec2}
+
+\subsection{Participants}
+A total of ten participants were recruited for the study. Each participant was required to wear an Oura ring (version 2) continuously for approximately 30 days. The duration varied slightly among participants due to individual circumstances but remained within a range that allowed for adequate data collection. Participants were selected to represent a diverse cross-section of lifestyles and were briefed on the purpose of the study, as well as the data collection process.
+
+
+
+This study consists of two in-depth explanatory case studies. The two
+participants (female, 20 and 21 years old) were recruited at the University of
+Amsterdam. They were informed of the general aim of the study (to investigate the
+relations between bodily states, self-reports, and non-obligatory healthy lifestyle
+suggestions), its procedure and duration (4 consecutive weeks wearing a ring and
+completing two short online questionnaires every day), and the reward (70€ or 7
+research credits). Participation was voluntary and a consent form was collected from
+both participants. The participants were frequent smokers of cannabis (every day or
+every two days use) whose first use occurred at age 14. However, participant 1 (P1)
+reported smoking more on average (about seven joints per week) than participant 2 (P2;
+about two joints per week). Neither of them had any diagnosis of a mental health
+disorder or was following any psychological or pharmacological treatment during the
+study. 
+\section{Materials}\label{sec3}
+
+\subsection{Oura rings}
+ These wearable devices combine advanced sensor technology and
+an easy-to-use design to obtain physiological measures twenty-four hours every day for
+four weeks. For this study, we were most interested in heart rate (measured through
+Resting Heart Rate or RHR and Heart Rate Variability or HRV) and activity (measured
+in Metabolic Equivalent Task or MET) (“Your Oura Readiness Score”, 2020).\footnotemark[7]{}
+
+\footnotetext[7]{Heart rate is measured through infrared photoplethysmography (PPG), which has a 99.9% reliability as compared to
+a medical-grade electrocardiogram (“Technology in the Oura Ring”, 2020). In order to quantify activity, the rings use
+a 3D accelerometer (“Technology in the Oura Ring”, 2020).}
+
+
+
+
+
+
+The OURA rings are linked to an app where all the data is uploaded on a mobile device that,
+in this study, was managed by the researchers to ensure privacy and that participants did
+not track their own data during the experiment.
+
+\subsection{Affective Sliders}
+Self-report measure of the current morning and evening
+affect (valence and arousal), as well as of the overall day affect.\footnotemark[8]{} Based on the
+Circumplex Model (Russell, 1980), the sliders concern (1) valence (from 0= “negative
+pleasure” to 100= “positive pleasure”) and (2) arousal (from 0= “low arousal” to 100=
+“high arousal”). 
+
+
+
+
+
+
+\subsection{Perceived Stress.}
+Item extracted from \citep{Chue2018}: “Overall, how
+stressful was your day?”, which could be answered on a Likert scale from 1 (“no”) to 7
+(“very”).
+\subsection{Screen Use.}
+Three key aspects were observed. Firstly, participants' screen time from the previous day was meticulously recorded in minutes across all devices used. Moreover, stringent scrutiny was applied to ascertain adherence to recommendations concerning night shift mode and screen time reduction. Subsequently, participants were prompted to evaluate their subjective sleep quality by responding to the query "How well did you sleep last night?" using a 7-point Likert scale ranging from 1 "very bad" to 7 "very well". Lastly, a manipulation check was conducted. Upon awakening, participants were queried about their compliance with the health recommendations specified for the respective week. Response options encompassed a simple dichotomy: yes or no
+
+
+
+\subsection{Cannabis Craving}
+Two items (RCI= .89) adapted from Lydon-Staley et al.
+(2017): “[Since the last data entry], the idea of using cannabis has occurred to me” and
+“[...], I have missed the feeling cannabis can give me”. Each item consisted of a 5-point
+Likert-scale ranging from 1 (“strongly disagree”) to 5 (“strongly agree”). An average
+score from the two items was then yielded. 
+\subsection{Substance Use} 
+Three items concerning the amount of tobacco, cannabis and
+alcohol use: e.g., “How many cigarettes did you smoke today in total?”. Six options of
+answers were given, from 1 (“no cigarettes”) to 6 (“full pack or more”) \footnotemark[9]{} 
+.
+
+\footnotetext[8]{This measurement tool was chosen because it showed high convergent validity (r=0.85 for the pleasure scale and
+r=0.86 for the arousal scale) with the Self-Assessment Manikin (SAM), and so it provides a reliable, quick way of
+assessment of affect (Betella \& Verschure, 2016)}
+
+
+
+\footnotetext[9]{The six options were specifically as follows: 1 (“no cigarettes”), 2 (“1 or 2”), 3 (“2 to 5”), 4 (“5 to 10”), 5 (“more
+than half pack but less than a full pack”) and 6 (“full pack or more”)}
+
+
+
+
+
+
+
+
+
+
+For alcohol
+and cannabis, the items were structured similarly. However, cannabis was quantified
+with grams (1: “0 grams” to 6: “more than 2 grams”) and alcohol with amount drinks
+(1: “no alcohol” to 6: “5 or more drinks”).
+
+\subsection{Cannabis use recommendations}
+After two weeks, the participants were
+given a non-obligatory suggestion to reduce/stop their usual cannabis use every
+morning. This prompt was followed by a check-up item in the evening: “Did you
+engage in the recommended activity of reducing/stopping cannabis use today?”. The answer options to this question were 1 (“No”), 2 (“Yes, I reduced cannabis use
+compared to my normal consumption”), and 3 (“Yes, I did not use cannabis today”). 
+
+\section{Procedure}\label{sec4}
+
+Before the data collection started, participants filled-in a consent form and
+completed a short screening questionnaire that included demographic questions on their
+age and gender, as well as questions concerning their substance use history (first and
+current use).
+
+Physiological measures were collected every day, twenty-four hours a day,
+using the Oura rings that they were given. The participants were asked to wear the rings
+at all times during the duration of the study, with the only exception of ten minutes
+every day to charge it. Reminders to charge the ring and put it back on were given in the
+daily questionnaires. 
+
+Twice a day, once in the morning (“within an hour after waking”) and once in
+the evening (“before going to sleep”), the participants filled in an online self-report.
+Cannabis craving and current affect were measured at both moments. The evening
+survey also contained the items on daily substance use and perceived daily stress, as
+well as affect sliders to measure daily affect (in addition to the current evening affect).
+Reminders to fill-in these questionnaires were sent through WhatsApp by the
+researcher. 
+
+Data was collected every day for four weeks. The first two weeks constituted a
+baseline measurement of the individual’s daily patterns and self-reports. In the
+following two weeks, as an intervention, the participants received the non-obligatory
+prompt to reduce or avoid their normal cannabis consumption every morning. 
+
+\section{Analysis Plan}\label{sec5}
+
+\subsection{Agent-based dynamic model}  (see Appendix B for an extended description).
+Simplified conceptualization of the dynamics at play for each participant, developed
+following the generic modeling approach of Friston and colleagues (2020). It provides a
+minimal architecture (“hidden factors”) for explaining the observables of the current
+study: self-reports on affect valence (momentary assessment 0-100, day summary 0-
+100), stress (day summary 1-7), arousal (momentary assessment 0-100, day summary 0-
+100), and ring measurements on physical activity (MET) and heart rate (RHR, HRV).
+The generative model allows us to encode person-specific biases in generating selfreport behaviors (which can be updated through data fitting, although this approach was
+not yet taken in this exploratory study). The additional data we gathered in order to
+correlate it to the model predictions were: cannabis craving (momentary assessment 1-
+5) and substance use (tobacco, cannabis, and alcohol; day summary 1-6).
+
+\subsection{Manipulation of the model}
+An alternative model was created by informing
+the original, generic model of cannabis use. Based on previous literature, cannabis use
+was operationalized as a specific leisure activity with a reduced associated level of
+arousal, which affects the inner mechanisms (“hidden factors”) of the model that
+account for the outcome variables. This served as an alternative hypothesis as to how
+the model’s predictions would adapt to the data. 
+
+\section{Results}\label{sec6}
+The data gathered from the participants were plotted along with the model
+(Figure 3). When interpreting the data, note that the Oura rings only provided reliable
+measurements of heart rate when participants were lying still for prolonged periods of
+time at night and this constrained the modeled heart rate to the “sleeping” activity. As expected, the measured intraindividual patterns showed more variability than what the
+model predicted. Nevertheless, the patterned periodic behavior of the observables shows
+a notable qualitative correspondence with those produced by the model for both
+participants, especially given the fact that the model has not (yet) been fitted directly to
+each participant. This qualitative comparison represents the first litmus test for this
+dynamical model of time-series data, which will be expanded on in future work with
+actual fitting routines.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.png} 
+
+\includegraphics[width=0.9\textwidth]{figure??.png} 
+
+
+\caption{Patterns of heart rate, MET, arousal, and valence for P1 (top) and P2 (bottom) along the
+generative model. The two plots on the top (“heart rate” and “MET”) reflect hourly data from the
+rings along the expected pattern. The heart rate data was just reliably recorded during the night.
+The plots below (“arousal selfreport” and “valence self-report”) reflect self-reported data both in the
+morning and evening}\label{figure3}
+
+\end{figure}
+
+
+The weak points of the model, which are different for each participant, are
+revealed by the points of difference between modelled and observed patterns. For the
+objective measures, these prediction errors were visualized by plotting their absolute
+size against the data in Figure 4.
+
+
+
+
+
+
+
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figure4.png} 
+
+\caption{Prediction errors (grey bars) for the physiological data of participants 1 and 2. The denser the
+grey bars, the weaker that point is in the model. The model seems to have denser points for participant 1, both for
+heart rate (e.g. day 3, day 12) and MET (e.g. days 3, 12, 15).}\label{figure4}
+\end{figure}
+
+The results showed that, for both participants, the match of the data to each
+model barely changed. A one-sided t-test (Ha < H0) was performed on the squared
+prediction errors to test for the significance of the change between models for both
+participants, and the results were not significant for either participant (see Table 1).
+
+\begin{table}[h]
+\caption{Change (T-Values) in Match between Models (Ha < H0) for P1 and P2}\label{tab1}%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Column 1 \& Column 2  \& P1 \& P2\\
+\midrule
+Heart Rate    \& data 1   \& data 2  \& data 3  \\
+MET    \& data 4   \& data 5\footnotemark[1]  \& data 6  \\
+Morning Valence    \& data 7   \& data 8  \& data 9\footnotemark[2]  \\
+
+Morning Arousal    \& data 4   \& data 5\footnotemark[1]  \& data 6  \\
+
+Stress    \& data 4   \& data 5\footnotemark[1]  \& data 6  \\
+
+\botrule
+\end{tabular}
+\footnotetext{*p<.05; **p<.01}
+
+\end{table}
+
+In line with the expectations, the correlational results showed idiosyncratic
+associations between the predictions of the model concerning stress and arousal and the
+substance use data of the participants (see Table 2). In particular, while P1 showed a
+significant association between morning cannabis craving and predicted sleep quality,
+that association did not hold for P2. Conversely, P2’s cigarette use was significantly
+negatively associated with the predicted morning arousal, which did not hold for P1.
+
+After having constructed an entire dynamical model to fit the time-series data,
+this analysis may admittedly seem underwhelming for readers accustomed to
+nomothetic studies. However, the core contribution of this study is that it serves as an
+illustration of how this methodology can be used to test hypotheses about processes that
+underlie complex phenomena such as cannabis use.
+
+\begin{table}[h]
+\caption{Correlations (Pearson’s r) between the Model’s Predicted Arousal and Stress Levels,
+and Substance Use and Craving Recorded Data for P1 and P2}\label{tab1}%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Column 1 \& Column 2  \& Column 3 \& Column 4\\
+\midrule
+Morning Craving x
+Predicted Sleep Quality    \& data 1   \& data 2  \& data 3  \\
+Evening Craving x
+Predicted Stress    \& data 4   \& data 5\footnotemark[1]  \& data 6  \\
+Cannabis Use x Predicted
+Morning Arousal    \& data 7   \& data 8  \& data 9\footnotemark[2]  \\
+Alcohol Use x Predicted
+Morning Arousal    \& data 1   \& data 2  \& data 3  \\
+ Tobacco Use x Predicted
+Morning Arousal   \& data 1   \& data 2  \& data 3  \\
+
+\botrule
+\end{tabular}
+\footnotetext{*p<.05; **p<.01}
+
+\end{table}
+\section{Discussion}\label{sec7}
+
+This study aimed to use a psychologically informed generative model to
+investigate the dynamic relationship between cannabis use, affect, and stress by means
+of two in-depth four-week N=1 studies with a minor intervention. Both versions of the
+generative model, the general (H0) and the manipulated version that accounted for
+cannabis use (Ha), extended to the data of both participants, as the overall overlap was
+strong enough to produce plausible real-time descriptions of affect and stress daily
+patterns (following criteria for plausibility discussed by Hesp et al., 2019). The change
+of match between the models (Ha < H0) was not significant for either participant, which
+means that the cannabis-informed model did not provide extra information about the
+prediction of daily patterns of the participants. Contrary to our expectations that P2 would show a larger change, this was true for both participants. However, as both
+participants were frequent users of cannabis and their main difference in use was
+quantity, this does not go against our hypothesis, which stated that a higher change was
+expected the more occasional their use. The consideration of cannabis in the model
+might be more informative when cannabis use is not consistently part of the individual’s
+daily patterns. Consequently, the suggested hypothesis may still hold if tested with other
+individuals that report more occasional use. Furthermore, the exploratory correlational
+analyses for each participant revealed idiosyncratic associations between the stress and
+arousal predictions of the model and the individual substance use levels, which supports
+the handiness of this method to identify individual differences in daily patterns of affect
+and behaviour.
+
+The Affective Motivational \citep{Baker2004,Cooper2016} and SelfMedication \citep{Bujarski2012,Broman2020} Models of Substance Use have been demonstrably used in this study to guide
+the manipulation of the dynamic model by providing a theoretical framework that
+accounts for individual differences, represented in the model by different strengths in
+the relationships between the variables. Based on previous research, the alternative
+model considered cannabis use in terms of a leisure activity with reduced associated
+levels of arousal as compared to other types of leisure activity ?\citep{Cuttler2018,DeAngelis2020}. However, one could speculate other explanations
+concerning the influence of cannabis on a person’s daily patterns. The general model
+itself, while based on previous research, constitutes a forceful oversimplification of
+reality and is just one of other propositions that could be made on the way hidden
+factors influence the observed variables. Generalizability in complexity-oriented
+approaches refers primarily to (1) the psychological processes represented by its computational architecture and (2) the specific range of parameter settings used for
+modeling populations of interest \citep{Hesp2019}. The architecture of the generic
+model presented here is theoretically justified, but requires empirical work beyond the
+results at hand to allow for generalization and individual fitting of the model.
+Gratefully, the nature of dynamic generative models allows for other implementations
+of different hypotheses on how cannabis interacts with the hidden factors to generate
+daily patterns, as well as for upgrades based on additional empirical research. It is
+nevertheless remarkable that such a generic, preliminary model already provides a much
+better approximation to real data than the broad generalizations obtained through
+nomothetic methods, as it portrays the complexity of the relevant mechanisms rather
+than summarize them in a group-level correlational analysis.
+
+Compared to previous EMA and laboratory research, the current study illustrates
+the utility of the idiographic approach and the potential of using generative dynamic
+models for both research and practical purposes. The differences across time between
+individuals would have been masked in a group-level analysis when in fact they are
+fundamental to determine problematic or advantageous consequences of cannabis use,
+and to develop individually tailored intervention and prevention programs. However,
+due to the manifest lack of idiographic research on cannabis use (and in psychology in
+general) and the fact that nomothetic research bestows results that cannot be directly
+applied to individuals \citep{Molenaar2009}, this analysis was mainly
+exploratory and the results should not be considered definitive nor adequate for practice.
+Anyhow, the focus of this study was not resolving specific hypotheses for each
+individual, but rather providing a case study that exemplifies the worth of granting
+resources to idiographic research. Due to lack of resources, no further theoretical
+analyses concerning the relationships between the variables for each individual were carried out, but it is worth noting that both the time-serial collected data and the
+configured model allow for that possibility. Therefore, this study constitutes an
+instigating starting point to investigate idiographically psychological phenomena that,
+like substance use and affect, cannot be validated on the basis of inter-individual
+variability. 
+
+Besides the intrinsic value of the idiographic method to provide a better
+approximation of psychological processes, the measures were taken in a non-invasive
+way that did not greatly interrupt the participants’ lives, which contributes to a high
+ecological validity. The intervention was also minimally intrusive, as it was formulated
+as a non-obligatory suggestion that was followed at their discretion. The creation of new
+technologies to measure physiological variables (like the Oura rings used for this study),
+as well as the availability of computational tools to develop complex generative models,
+support the feasibility of the idiographic approach for psychological research.
+
+This study is only a first step toward applying an idiographic approach to
+investigate across- and within-day processes concerning cannabis use and understanding
+the patterns and variables that pose a higher risk for problematic use. In terms of future
+research, the recorded data in parallel with the model can potentially be used to explore
+the relationships between the daily patterns for every individual and establish causal
+relationships between the variables of interest. This was beyond the scope of this study,
+which focused on the methodological advantages, but to do so, the following limitations
+must be addressed.
+
+Firstly, while the physiological data were measured in 1-5 minute intervals, we
+only collected two self-reports per day in order to minimise interference with
+participants’ daily lives, which hindered the fit of the subjective data with the dynamic
+model. Similarly, as substance use was reported once a day, the acute effects of cannabis, tobacco, and alcohol cannot be analyzed with a momentary precision. These
+constraints speak to the general challenge of measurement for EMA studies, as each
+measurement can affect the thought patterns and behaviours of individuals and thus
+interferes with the phenomenon being studied. 
+
+Secondly, the intervention is insufficient to discern differences between patterns
+with substance use and no substance use. Strong inferences about the individuals’ future
+patterns could not be made, as participants may have followed the suggestions for
+different reasons, i.e. the holiday period during intervention weeks. However, the
+intervention illustrates the promising application of idiographic research in clinical
+psychology to track the specific patterns of substance use and its associated risks for
+different people. For tailored treatment development, the gathered data can be used to
+develop more specific, individualized hypotheses that can be tested in a follow-up study
+in a confirmatory manner.
+
+On a final note, if enough single cases are accumulated, it is probable that
+insightful clustering will arise on the relevant differences and similarities in processes
+regarding cannabis use and affect (as shown by \citep{Zheng2013}). The identification
+of homogeneous subgroups that demonstrate distinct use patterns, and therefore
+different associated risks and outcomes, can be useful for developmental psychology in
+order to track more vulnerable populations. In other words, idiographic methods do not
+only provide a deeper understanding of psychological mechanisms, but can ultimately
+enable group analyses that incorporate the complexity and dynamicity of the studied
+variables. These, together with generative models that can be individually fitted,
+advocate for an enhanced, more robust understanding of psychology in the future.
+
+\section{Appendix A}\label{sec8}
+\subsection{Craving: the Affective-Motivational Component of Substance Use}
+
+Craving is a subjective unwanted experience that consists of an intense and
+uncontrollable urge to use a given substance. Reported experience of craving is highly
+correlated with substance use among alcohol, tobacco and cannabis users, and it is
+associated with negative emotions as well as with alterations in biological stress
+responses \citep{Serre2018}. In line with the Affective Motivational and SelfMedication Models, laboratory and EMA studies suggest that craving involves the
+anticipation of negative reinforcement, with the goal of relieving NA and stress \citep{Zheng2013}. Same-day NA, acute stressors, and negative social experiences predict
+daily cravings among individuals in a substance use recovery program \footnotemark[10]{}  \citep{Cleveland2010}
+. The strong relationship between stress and craving is consistent with the
+greater likelihood of relapse in substance use in the presence of stress \citep{Preston2018}. In Figure 5, the relationship between stress and NA, substance use, and craving
+has been summarized. However, corresponding to the affective motivational
+perspective, the magnitudes of these relationships vary over time and across samples.
+Indicative of the complexity of these connections is the conflicting ways in which PA
+has been associated with both higher and lower levels of craving in the laboratory and
+EMA literature: positive emotional states might place individuals in a celebratory mood,
+encouraging drug use for hedonic reasons, but they might also serve to inhibit craving
+through the facilitation of self-regulation \citep{LydonStaley2017}. Serre and
+colleagues (2018) found in their EMA study that, for CUD patients \footnotemark[11]{}, craving increased as a function of PA, suggesting a celebratory expectation that drives cannabis use.
+
+
+\footnotetext[10]{To examine within-person processes associated with the maintenance of abstinence from substance use, Cleveland
+and Harris (2010) did a daily diary investigation with a sample that consisted of 1222 end-of-day reports made by 55
+recovering students (39 males), and examined the associations between negative affect and social experiences and
+same-day levels of substance cravings}
+
+\footnotetext[11]{N=159 (48 initiated treatment for alcohol, 43 for tobacco, 35 for cannabis, and 33 for opiates)}
+
+
+
+Instead, anxious mood and higher event negativity was predictive of later tobacco
+craving, which concurs with the idea that tobacco use is more guided by negative
+reinforcement than cannabis is \citep{Thornton2012}. This suggests craving predictors
+differ according to the type of substance used, and it illustrates the individual
+differences in subjective expectations that accompany substance use that must not be
+disregarded.
+
+
+
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figure5.png}
+\caption{Model of the relationships between stress and NA, craving, and substance use, in line with the
+Affective Motivational and Self-Medication Models, as well as with empirical research}\label{figure5}
+
+\end{figure}
+\newpage
+
+
+\section{Appendix B}\label{sec9}
+\subsection{The Agent-based Generative Model}
+
+In order to explain the various variables that this study is concerned with, a
+dynamic model was constructed \citep{Hesp2021} following the generic modeling
+approach of Friston and colleagues (2020). It provides a minimal architecture for
+explaining the observables of the current study. The generative model entails six hidden
+state factors (see Figure 6, top panel) that are related to each other in the following
+ways: (1) time of day (1-hour intervals) determines the amount of daylight, which can
+influence the agent’s drive towards a particular activity; (2) amount of light (brightness
+scale 0-1) influences arousal and is influenced by the agent’s current activity \footnotemark[12]{}; (3)
+activity (five categories: “sleeping”, “waking”, “work”, “leisure”, and “winding-down”)
+\footnotetext[12]{E.g. activities that require screen use (leisure with phone use, work with a laptop) will increase the amount of light} bi-directionally interacts with arousal; (4) arousal\footnotemark[13]{} (five categories: from “very high”
+\footnotetext[13]{The probability distribution over arousal states is calculated using a softmax function to transform the prior state
+and the three sources of evidence (light, activity, and fatigue) to a discrete categorical distribution (Hesp \&
+Ridderinkhof, in prep.).} to “very low”) influences the probability of transitioning from one activity to another\footnotemark[14]{},
+\footnotetext[14]{E.g. low arousal facilitates the transition from winding down to sleeping}
+depends on the amount of light (suppression of melatonin release) and has a bidirectional relationship with activity and fatigue; (5) valence\footnotemark[15]{} (“positive” or “negative”)
+\footnotetext[15]{The probability distribution over valence is calculated by using a softmax function to combine the prior state and
+valence evidence (in the form of action-arousal congruence) to a categorical probability distribution (Hesp \&
+Ridderinkhof, in prep.).}
+is influenced by the degree of match/mismatch between one’s current arousal level and
+the typical arousal level associated with the current activity\footnotemark[16]{};
+\footnotetext[16]{E.g. a match between the low arousal associated to sleep and actual low current arousal will result in a more
+positive valence, while a mismatch, i.e. high current arousal during sleeping times, will result in negative valences.}
+and (6) fatigue\footnotemark[17]{} 
+\footnotetext[17]{Fatigue is calculated by using a softmax function to combine the previous fatigue and previous arousal (as a
+measure of expended energy) to a discrete categorical distribution (Hesp \& Ridderinkhof, in prep.)}
+(“high” or “low”) has a bi-directional, inverse relationship with arousal (i.e. fatigue increases 
+with higher arousal and decreases with lower arousal, most notably during sleep, and
+high fatigue inhibits the probability of transitioning to states of high arousal).
+The hidden factors then inform about the way the agent generates the outcome
+modalities (Figure 6, bottom panel): (1) arousal leads to arousal self-reports along with
+stress reports when combined with valence (stress is operationalized as negatively
+valenced, high arousal states), as well as to the physiological patterns of MET and heart
+rate; (2) valence generates self-reports on valence, stress, and fatigue; and (3) fatigue
+informs self-reports on fatigue. 
+
+
+\begin{figure}
+\centering
+\includegraphics[width=1.0\linewidth]{figure6.png}
+\caption{This Figure was provided by Casper Hesp – an adapted version will be published in an openaccess publication being prepared by Hesp \& Ridderinkhof (in prep.). In this generative model, six hidden state
+factors (top panel) are connected in the following way. The time of the day (1) determines the light (2) that the agent
+is exposed to and the activity (3) that the agent engages in. The light (2) influences arousal (4). The activity (3)
+influences the amount of light (2), the valence (5), and interacts with arousal (4). Valence (5) arises from the match between current arousal and required arousal for a certain activity, and fatigue (6) is inversely, bi-directionally related
+to arousal (4). The outcome variables in the study (bottom panel) arise as follows: arousal (4) accounts for the
+objective measures of “physical activity” and “heart rate”, as well as for the self-reported arousal and stress; valence
+(5) accounts for the self-reported valence and stress; and fatigue (6) accounts for self-reported fatigue}
+\label{fig:enter-label}
+\end{figure}
+\newpage
+
+The configured model generated patterns for all hidden factors. Figure 7 shows
+example runs for valence, arousal, and activity and fatigue.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\linewidth]{figure7.png}
+\caption{The first plot accounts for the alternation between different activities (blue) charted against the
+variation in levels of fatigue (orange), following the assumption that these two variables vary interdependently: lower
+fatigue consistently coincides with the activity of waking, while work and leisure are associated with higher fatigue.
+The second and third plots also show a patterned sequence of the different states of arousal (from very low to very
+high) and valence (from positive to negative). As valence was modeled as a result of the mismatch between arousal
+and required arousal for the engaged activity, the more positive valences correspond to the best match.}
+\label{fig:enter-label}
+\end{figure}
+ 
+
+The model presented above is capable of generating hour-by-hour time-series
+data that can account for the patterns of human activity, arousal, valence, and fatigue,
+along with the way self-reported and physiological measures are generated by hidden
+causes. As the generative model’s core parameters are all specified in terms of transition
+probabilities, we can apply variational Bayesian techniques as in \citep{Friston2020}
+and reliably update large sets of parameters, as long as the initial guess is realistic enough. For an exhaustive discussion of the exact mathematical equations and further
+technical details, see \citep{Hesp2021}, Hesp \& Ridderinkhof (in prep.), and \citep{Friston2020}. 
+
+Due to time constraints, the individual fitting of the model could not be done in
+the present study. Here, the steps that follow from the present investigation are
+described:
+
+1. First, a person-specific parameterization of the generic model can be obtained
+through Bayesian model selection. This can be done first without the model
+being informed by the additional data and the intervention, which can serve as
+the ‘null hypothesis’ for further checks.
+
+2. This process can be repeated, now adding a manipulation of the model by the
+inclusion of cannabis use as a leisure activity with lower associated arousal. This
+manipulation influences the match/mismatch probability that accounts for
+valence in the model and, consequently, the outcome modalities.
+
+3. The results of the model are fitted in terms of prediction error with and without
+the manipulation to examine to which extent the added information actually
+translates to an improvement of the generic fit.
+
+4. In future work, we will study the resulting prediction errors over time for each
+observable, listing large divergences. We aim to explain such divergences in
+order to identify further opportunities for improving the model in future work.
+\section{References}\label{sec10}
+
+Angarita, G. A., Emadi, N., Hodges, S., \& 
+Morgan, P. T. (2016). Sleep abnormalities
+associated with alcohol, cannabis, cocaine, and opiate use: a comprehensive
+review. \textit{Addiction Science \& Clinical Practice, 11}(1), 1-17. DOI:
+10.1186/s13722-016-0056-7
+
+
+Auchincloss, A. H., \& Garcia, L. M. T. (2015). Brief introductory guide to agent-based
+modeling and an illustration from urban health research.\textit{ Cadernos de Saúde
+Pública, 31}, 65-78. DOI: 10.1590/0102-311X00051615
+
+
+Babson, K. A., Sottile, J., \& Morabito, D. (2017). Cannabis, cannabinoids, and sleep: a
+review of the literature. \textit{Current Psychiatry Reports, 19}(4), 23. DOI:
+10.1007/s11920-017-0775-9
+
+
+Baker, T. B., Piper, M. E., McCarthy, D. E., Majeskie, M. R., \& Fiore, M. C. (2004).
+Addiction motivation reformulated: An affective processing model of negative
+reinforcement. \textit{Psychological Review, 111}(1), 33. DOI: 10.1037/0033-
+295X.111.1.33
+
+
+Betella, A., \& Verschure, P. F. (2016). The affective slider: A digital self-assessment
+scale for the measurement of human emotions.\textit{ PloS One, 11}(2), e0148037.
+10.1371/journal.pone.0148037
+
+
+Broman, C. L., Wright, M. K., Broman, M. J. \& Bista, S. (2020). Self-Medication and
+Substance Use: A Test of the Hypothesis. \textit{Journal of Child \& Adolescent
+Substance Abuse, 28}(6), 494-504. DOI: 10.1080/1067828X.2020.1789526
+
+
+Bujarski, S. J., Feldner, M. T., Lewis, S. F., Babson, K. A., Trainor, C. D., LeenFeldner, E., Badour, C.L., \& Bonn-Miller, M. O. (2012). Marijuana use among
+traumatic event-exposed adolescents: Posttraumatic stress symptom frequency predicts coping motivations for use. \textit{Addictive Behaviors, 37}(1), 53-59. DOI:
+10.1016/j.addbeh.2011.08.009
+
+Casajuana, C., López-Pelayo, H., Balcells, M. M., Miquel, L., Colom, J., \& Gual, A.
+(2016). Definitions of risky and problematic cannabis use: A systematic
+review. \textit{Substance Use \& Misuse, 51}(13), 1760-1770. DOI:
+10.1080/10826084.2016.1197266
+
+
+Chaiton, M., Cohen, J., O’Loughlin, J., \& Rehm, J. (2010). Use of cigarettes to improve
+affect and depressive symptoms in a longitudinal study of adolescents.
+\textit{Addictive Behaviors, 35}, 1054–1060. DOI: 10.1016/j.addbeh.2010.07.002
+
+
+Chue, A. E., Gunthert, K. C., Kim, R. W., Alfano, C. A., \& Ruggiero, A. R. (2018). The
+role of sleep in adolescents' daily stress recovery: Negative affect spillover and
+positive affect bounce-back effects. \textit{Journal of Adolescence, 66}, 101-111. DOI:
+10.1016/j.adolescence.2018.05.006
+
+
+Cleveland, H. H., \& Harris, K. S. (2010). The role of coping in moderating within-day
+associations between negative triggers and substance use cravings: A daily
+diary investigation. \textit{Addictive Behaviors, 35}, 60–63. DOI:
+10.1016/j.addbeh.2009.08.010
+
+
+Conner, T. S., Tennen, H., Fleeson, W., \& Barrett, L. F. (2009). Experience sampling
+methods: A modern idiographic approach to personality research. \textit{Social and
+Personality Psychology Compass, 3}(3), 292-313. DOI: 10.1111/j.1751-
+9004.2009.00170.x
+
+
+Cooper, M. L., Kuntsche, E., Levitt, A., Barber, L. L., \& Wolf, S. (2016). Motivational
+models of substance use: A review of theory and research on motives for using
+alcohol, marijuana, and tobacco. \textit{The Oxford Handbook of Substance Use
+Disorders, 1}, 375-421. DOI: 10.1093/oxfordhb/9780199381678.013.017
+
+
+Cuttler, C., Spradlin, A., \& McLaughlin, R. J. (2018). A naturalistic examination of the
+perceived effects of cannabis on negative affect.\textit{ Journal of Affective
+Disorders, 235}, 198-205. DOI: 10.1016/j.jad.2018.04.054
+
+
+DeAngelis, B. N., \& al'Absi, M. (2020). Regular cannabis use is associated with blunted
+affective, but not cardiovascular, stress responses. \textit{Addictive Behaviors, 107},
+106411. DOI: 10.1016/j.addbeh.2020.106411
+
+
+Ferland, J. M. N., \& Hurd, Y. L. (2020). Deconstructing the neurobiology of cannabis
+use disorder. \textit{Nature Neuroscience}, 1-11. DOI: 10.1038/s41593-020-0611-0
+
+
+Friston, K. J., Parr, T., Zeidman, P., Razi, A., Flandin, G., Daunizeau, J., Hulme, O. J.,
+Billig, A. J. Litvak, V., Moran, R. J., Price, C. J., \& Lambert, C. (2020).
+Dynamic causal modelling of COVID-19. \textit{Wellcome Open Research, 5}. DOI:
+10.12688/wellcomeopenres.15881.2
+
+
+Gates, P., Albertella, L., \& Copeland, J. (2016). Cannabis withdrawal and sleep: A
+systematic review of human studies. \textit{Substance Abuse, 37}(1), 255-269. DOI:
+10.1080/08897077.2015.1023484
+
+
+Hamaker, E. L., Dolan, C. V., \& Molenaar, P. C. M. (2005). Statistical modeling of the
+individual: Rationale and application of multivariate stationary time series
+analysis. \textit{Multivariate Behavioral Research, 40}, 207–233. DOI:
+10.1207/s15327906mbr4002\_3
+
+
+Hesp, C. \& Ridderinkhof, K. R. (in preparation). Dynamic Causal Modelling of
+Idiographic Data for Real-Time Personalised Therapeutics.
+Hesp, C., Smith, R., Parr, T., Allen, M., Friston, K. J., \& Ramstead, M. J.
+(2021). Deeply felt affect: The emergence of valence in deep active inference.
+\textit{Neural Computation, 33}(1), 1-49. DOI: 10.1162/neco\_a\_01341
+
+
+Hesp, C., Steenbeek, H. W., \& Van Geert, P. L. (2019). Socio-emotional concern
+dynamics in a model of real-time dyadic interaction: Parent-child play in
+autism. \textit{Frontiers in Psychology, 10}, 1635. DOI: 10.3389/fpsyg.2019.01635
+
+
+Hindley, G., Beck, K., Borgan, F., Ginestet, C. E., McCutcheon, R., Kleinloog, D.,
+Ganesh, S.G., Radhakrishnan, R., D’Souza, D.C., \& Howes, O. D. (2020).
+Psychiatric symptoms caused by cannabis constituents: A systematic review
+and meta-analysis. \textit{The Lancet Psychiatry, 7}(4), 344-353. DOI:
+10.1016/S2215-0366(20)30074-2
+
+
+Leung, J., Chan, G. C., Hides, L., \& Hall, W. D. (2020). What is the prevalence and risk
+of cannabis use disorders among people who use cannabis? A systematic
+review and meta-analysis. \textit{Addictive Behaviors, }106479. DOI:
+10.1016/j.addbeh.2020.106479
+
+
+Lowry, D. E., \& Corsi, D. J. (2020). Trends and correlates of cannabis use in Canada: A
+repeated cross-sectional analysis of national surveys from 2004 to 2017. \textit{CMAJ
+Open, 8}(3), E487. DOI: 10.9778/cmajo.20190229
+
+
+Lydon-Staley, D. M., Cleveland, H. H., Huhn, A. S., Cleveland, M. J., Harris, J.,
+Stankoski, D., Deneke, E., Meyer, R.E., \& Bunce, S. C. (2017). Daily sleep
+quality affects drug craving, partially through indirect associations with
+positive affect, in patients in treatment for nonmedical use of prescription
+drugs. \textit{Addictive Behaviors, 65}, 275-282. DOI: 10.1016/j.addbeh.2016.08.026
+
+
+Mason, W. A., Hitch, J. E., \& Spoth, R. L. (2009). Longitudinal relations among
+negative affect, substance use, and peer deviance during the transition from
+middle to late adolescence.\textit{ Substance Use and Misuse, 44}(8), 1142-1159. DOI:
+10.1080/10826080802495211
+
+McHugh, R. K., \& Goodman, F. R. (2019). Are substance use disorders emotional
+disorders? Why heterogeneity matters for treatment. \textit{Clinical Psychology:
+Science and Practice, 26}(2), 1-4. DOI: 10.1111/cpsp.12286
+
+
+McHugh, R. K., \& Kneeland, E. T. (2019). Affective vulnerability in substance use
+disorders.\textit{ Current Opinion in Psychology, 30}, 54‐58. DOI:
+10.1016/j.copsyc.2019.01.011
+
+
+Melchior, M., Nakamura, A., Bolze, C., Hausfater, F., El Khoury, F., Mary-Krause, M.,
+\& Da Silva, M. A. (2019). Does liberalisation of cannabis policy influence
+levels of use in adolescents and young adults? A systematic review and metaanalysis. \textit{BMJ open, 9}(7), 1-13. DOI: 10.1136/bmjopen-2018-025880
+
+
+Molenaar, P. C. M., \& Campbell, C. G. (2009). The new person-specific paradigm in
+psychology. \textit{Current Directions in Psychological Science, 18}, 112–117. DOI:
+10.1111/j.1467-8721.2009.01619.x
+
+
+Moore, T. H., Zammit, S., Lingford-Hughes, A., Barnes, T. R., Jones, P. B., Burke, M.,
+\& Lewis, G. (2007). Cannabis use and risk of psychotic or affective mental
+health outcomes: A systematic review. \textit{The Lancet, 370}(9584), 319-328. DOI:
+10.1016/S0140-6736(07)61162-3
+
+
+Preston, K. L., Kowalczyk, W. J., Phillips, K. A., Jobes, M. L., Vahabzadeh, M., Lin, J.
+L., Mezghanni, M., \& Epstein, D. H. (2018). Exacerbated craving in the
+presence of stress and drug cues in drug-dependent patients.
+\textit{Neuropsychopharmacology, 43}(4), 859-867. DOI: 10.1038/npp.2017.275
+
+
+Russell, J. A. (1980). A circumplex model of affect.\textit{ Journal of Personality and Social
+Psychology, 39}(6), 1161-1178. DOI: 10.1037/h0077714
+
+
+Scott, J. C., Slomiak, S. T., Jones, J. D., Rosen, A. F., Moore, T. M., \& Gur, R. C.
+(2018). Association of cannabis with cognitive functioning in adolescents and young adults: A systematic review and meta-analysis. \textit{JAMA Psychiatry, 75}(6),
+585-595. DOI: 10.1001/jamapsychiatry.2018.0335
+
+
+Serre, F., Fatseas, M., Denis, C., Swendsen, J., \& Auriacombe, M. (2018). Predictors of
+craving and substance use among patients with alcohol, tobacco, cannabis or
+opiate addictions: Commonalities and specificities across substances. \textit{Addictive
+Behaviors, 83}, 123-129. DOI: 10.1016/j.addbeh.2018.01.041
+
+
+Technology in the Oura Ring. (2020, February 12). Retrieved from
+https://blog.ouraring.com/ring-technology/
+
+
+Thornton, L. K., Baker, A. L., Lewin, T. J., Kay-Lambkin, F. J., Kavanagh, D.,
+Richmond, R., Kelly, B., \& Johnson, M. P. (2012). Reasons for substance use
+among people with mental disorders. \textit{Addictive Behaviors, 37}(4), 427-434.
+DOI: 10.1016/j.addbeh.2011.11.039
+
+
+Wright, L. L., \& Palfai, T. P. (2012). Life goal appraisal and marijuana use among
+college students.\textit{ Addictive Behaviors, 37}(7), 797-802. DOI:
+10.1016/j.addbeh.2012.02.020
+
+
+Wycoff, A. M., Metrik, J., \& Trull, T. J. (2018). Affect and cannabis use in daily life: A
+review and recommendations for future research. \textit{Drug and Alcohol
+Dependence, 191}, 223-233. DOI: 10.1016/j.drugalcdep.2018.07.001
+Your Oura Readiness Score. (2020, September 2). Retrieved from
+https://blog.ouraring.com/readiness-score/
+
+
+Zheng, Y., Wiebe, R. P., Cleveland, H. H., Molenaar, P. C. M., \& Harris, K. S. (2013).
+An idiographic examination of day-to-day patterns of substance use, craving,
+negative affect, and tobacco use among young adults in recovery.\textit{ Multivariate
+Behavioral Research, 48}(2), 241-266, DOI: 10.1080/00273171.2013.763012
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{equation}
+\|\tilde{X}(k)\|^2 \leq\frac{\sum\limits_{i=1}^{p}\left\|\tilde{Y}_i(k)\right\|^2+\sum\limits_{j=1}^{q}\left\|\tilde{Z}_j(k)\right\|^2 }{p+q}.\label{eq1}
+\end{equation}
+where,
+\begin{align}
+D_\mu \&=  \partial_\mu - ig \frac{\lambda^a}{2} A^a_\mu \nonumber \\
+F^a_{\mu\nu} \&= \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + g f^{abc} A^b_\mu A^a_\nu \label{eq2}
+\end{align}
+Notice the use of \verb+\nonumber+ in the align environment at the end
+of each line, except the last, so as not to produce equation numbers on
+lines where no equation numbers are required. The \verb+\label{}+ command
+should only be used at the last line of an align environment where
+\verb+\nonumber+ is not used.
+\begin{equation}
+Y_\infty = \left( \frac{m}{\textrm{GeV}} \right)^{-3}
+    \left[ 1 + \frac{3 \ln(m/\textrm{GeV})}{15}
+    + \frac{\ln(c_2/5)}{15} \right]
+\end{equation}
+The class file also supports the use of \verb+\mathbb{}+, \verb+\mathscr{}+ and
+\verb+\mathcal{}+ commands. As such \verb+\mathbb{R}+, \verb+\mathscr{R}+
+and \verb+\mathcal{R}+ produces $\mathbb{R}$, $\mathscr{R}$ and $\mathcal{R}$
+respectively (refer Subsubsection~\ref{subsubsec2}).
+
+\section{Tables}\label{sec5}
+
+Tables can be inserted via the normal table and tabular environment. To put
+footnotes inside tables you should use \verb+\footnotetext[]{...}+ tag.
+The footnote appears just below the table itself (refer Tables~\ref{tab1} and \ref{tab2}). 
+For the corresponding footnotemark use \verb+\footnotemark[...]+
+
+\begin{table}[h]
+\caption{Caption text}\label{tab1}%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Column 1 \& Column 2  \& Column 3 \& Column 4\\
+\midrule
+row 1    \& data 1   \& data 2  \& data 3  \\
+row 2    \& data 4   \& data 5\footnotemark[1]  \& data 6  \\
+row 3    \& data 7   \& data 8  \& data 9\footnotemark[2]  \\
+\botrule
+\end{tabular}
+\footnotetext{Source: This is an example of table footnote. This is an example of table footnote.}
+\footnotetext[1]{Example for a first table footnote. This is an example of table footnote.}
+\footnotetext[2]{Example for a second table footnote. This is an example of table footnote.}
+\end{table}
+
+\noindent
+The input format for the above table is as follows:
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+\bigskip
+\begin{verbatim}
+\begin{table}[<placement-specifier>]
+\caption{<table-caption>}\label{<table-label>}%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Column 1 \& Column 2 \& Column 3 \& Column 4\\
+\midrule
+row 1 \& data 1 \& data 2	 \& data 3 \\
+row 2 \& data 4 \& data 5\footnotemark[1] \& data 6 \\
+row 3 \& data 7 \& data 8	 \& data 9\footnotemark[2]\\
+\botrule
+\end{tabular}
+\footnotetext{Source: This is an example of table footnote. 
+This is an example of table footnote.}
+\footnotetext[1]{Example for a first table footnote.
+This is an example of table footnote.}
+\footnotetext[2]{Example for a second table footnote. 
+This is an example of table footnote.}
+\end{table}
+\end{verbatim}
+\bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+\begin{table}[h]
+\caption{Example of a lengthy table which is set to full textwidth}\label{tab2}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
+\toprule%
+& \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]} \& \multicolumn{3}{@{}c@{}}{Element 2\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
+Project \& Energy \& $\sigma_{calc}$ \& $\sigma_{expt}$ \& Energy \& $\sigma_{calc}$ \& $\sigma_{expt}$ \\
+\midrule
+Element 3  \& 990 A \& 1168 \& $1547\pm12$ \& 780 A \& 1166 \& $1239\pm100$\\
+Element 4  \& 500 A \& 961  \& $922\pm10$  \& 900 A \& 1268 \& $1092\pm40$\\
+\botrule
+\end{tabular*}
+\footnotetext{Note: This is an example of table footnote. This is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
+\footnotetext[1]{Example for a first table footnote.}
+\footnotetext[2]{Example for a second table footnote.}
+\end{table}
+
+In case of double column layout, tables which do not fit in single column width should be set to full text width. For this, you need to use \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ instead of \verb+\begin{table}+ \verb+...+ \verb+\end{table}+ environment. Lengthy tables which do not fit in textwidth should be set as rotated table. For this, you need to use \verb+\begin{sidewaystable}+ \verb+...+ \verb+\end{sidewaystable}+ instead of \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ environment. This environment puts tables rotated to single column width. For tables rotated to double column width, use \verb+\begin{sidewaystable*}+ \verb+...+ \verb+\end{sidewaystable*}+.
+
+\begin{sidewaystable}
+\caption{Tables which are too long to fit, should be written using the ``sidewaystable'' environment as shown here}\label{tab3}
+\begin{tabular*}{\textheight}{@{\extracolsep\fill}lcccccc}
+\toprule%
+& \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]}& \multicolumn{3}{@{}c@{}}{Element\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
+Projectile \& Energy	& $\sigma_{calc}$ \& $\sigma_{expt}$ \& Energy \& $\sigma_{calc}$ \& $\sigma_{expt}$ \\
+\midrule
+Element 3 \& 990 A \& 1168 \& $1547\pm12$ \& 780 A \& 1166 \& $1239\pm100$ \\
+Element 4 \& 500 A \& 961  \& $922\pm10$  \& 900 A \& 1268 \& $1092\pm40$ \\
+Element 5 \& 990 A \& 1168 \& $1547\pm12$ \& 780 A \& 1166 \& $1239\pm100$ \\
+Element 6 \& 500 A \& 961  \& $922\pm10$  \& 900 A \& 1268 \& $1092\pm40$ \\
+\botrule
+\end{tabular*}
+\footnotetext{Note: This is an example of table footnote this is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
+\footnotetext[1]{This is an example of table footnote.}
+\end{sidewaystable}
+
+\section{Figures}\label{sec6}
+
+As per the \LaTeX\ standards you need to use eps images for \LaTeX\ compilation and \verb+pdf/jpg/png+ images for \verb+PDFLaTeX+ compilation. This is one of the major difference between \LaTeX\ and \verb+PDFLaTeX+. Each image should be from a single input .eps/vector image file. Avoid using subfigures. The command for inserting images for \LaTeX\ and \verb+PDFLaTeX+ can be generalized. The package used to insert images in \verb+LaTeX/PDFLaTeX+ is the graphicx package. Figures can be inserted via the normal figure environment as shown in the below example:
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+\bigskip
+\begin{verbatim}
+\begin{figure}[<placement-specifier>]
+\centering
+\includegraphics{<eps-file>}
+\caption{<figure-caption>}\label{<figure-label>}
+\end{figure}
+\end{verbatim}
+\bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{fig.eps}
+\caption{This is a widefig. This is an example of long caption this is an example of long caption  this is an example of long caption this is an example of long caption}\label{fig1}
+\end{figure}
+
+In case of double column layout, the above format puts figure captions/images to single column width. To get spanned images, we need to provide \verb+\begin{figure*}+ \verb+...+ \verb+\end{figure*}+.
+
+For sample purpose, we have included the width of images in the optional argument of \verb+\includegraphics+ tag. Please ignore this. 
+
+\section{Algorithms, Program codes and Listings}\label{sec7}
+
+Packages \verb+algorithm+, \verb+algorithmicx+ and \verb+algpseudocode+ are used for setting algorithms in \LaTeX\ using the format:
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+\bigskip
+\begin{verbatim}
+\begin{algorithm}
+\caption{<alg-caption>}\label{<alg-label>}
+\begin{algorithmic}[1]
+. . .
+\end{algorithmic}
+\end{algorithm}
+\end{verbatim}
+\bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+You may refer above listed package documentations for more details before setting \verb+algorithm+ environment. For program codes, the ``verbatim'' package is required and the command to be used is \verb+\begin{verbatim}+ \verb+...+ \verb+\end{verbatim}+. 
+
+Similarly, for \verb+listings+, use the \verb+listings+ package. \verb+\begin{lstlisting}+ \verb+...+ \verb+\end{lstlisting}+ is used to set environments similar to \verb+verbatim+ environment. Refer to the \verb+lstlisting+ package documentation for more details.
+
+A fast exponentiation procedure:
+
+\lstset{texcl=true,basicstyle=\small\sf,commentstyle=\small\rm,mathescape=true,escapeinside={(*}{*)}}
+\begin{lstlisting}
+begin
+  for $i:=1$ to $10$ step $1$ do
+      expt($2,i$);  
+      newline() od                (*\textrm{Comments will be set flush to the right margin}*)
+where
+proc expt($x,n$) $\equiv$
+  $z:=1$;
+  do if $n=0$ then exit fi;
+     do if odd($n$) then exit fi;                 
+        comment: (*\textrm{This is a comment statement;}*)
+        $n:=n/2$; $x:=x*x$ od;
+     { $n>0$ };
+     $n:=n-1$; $z:=z*x$ od;
+  print($z$). 
+end
+\end{lstlisting}
+
+\begin{algorithm}
+\caption{Calculate $y = x^n$}\label{algo1}
+\begin{algorithmic}[1]
+\Require $n \geq 0 \vee x \neq 0$
+\Ensure $y = x^n$ 
+\State $y \Leftarrow 1$
+\If{$n < 0$}\label{algln2}
+        \State $X \Leftarrow 1 / x$
+        \State $N \Leftarrow -n$
+\Else
+        \State $X \Leftarrow x$
+        \State $N \Leftarrow n$
+\EndIf
+\While{$N \neq 0$}
+        \If{$N$ is even}
+            \State $X \Leftarrow X \times X$
+            \State $N \Leftarrow N / 2$
+        \Else[$N$ is odd]
+            \State $y \Leftarrow y \times X$
+            \State $N \Leftarrow N - 1$
+        \EndIf
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+\bigskip
+\begin{minipage}{\hsize}%
+\lstset{frame=single,framexleftmargin=-1pt,framexrightmargin=-17pt,framesep=12pt,linewidth=0.98\textwidth,language=pascal}% Set your language (you can change the language for each code-block optionally)
+%%% Start your code-block
+\begin{lstlisting}
+for i:=maxint to 0 do
+begin
+{ do nothing }
+end;
+Write('Case insensitive ');
+Write('Pascal keywords.');
+\end{lstlisting}
+\end{minipage}
+
+\section{Cross referencing}\label{sec8}
+
+Environments such as figure, table, equation and align can have a label
+declared via the \verb+\label{#label}+ command. For figures and table
+environments use the \verb+\label{}+ command inside or just
+below the \verb+\caption{}+ command. You can then use the
+\verb+\ref{#label}+ command to cross-reference them. As an example, consider
+the label declared for Figure~\ref{fig1} which is
+\verb+\label{fig1}+. To cross-reference it, use the command 
+\verb+Figure \ref{fig1}+, for which it comes up as
+``Figure~\ref{fig1}''. 
+
+To reference line numbers in an algorithm, consider the label declared for the line number 2 of Algorithm~\ref{algo1} is \verb+\label{algln2}+. To cross-reference it, use the command \verb+\ref{algln2}+ for which it comes up as line~\ref{algln2} of Algorithm~\ref{algo1}.
+
+\subsection{Details on reference citations}\label{subsec7}
+
+Standard \LaTeX\ permits only numerical citations. To support both numerical and author-year citations this template uses \verb+natbib+ \LaTeX\ package. For style guidance please refer to the template user manual.
+
+Here is an example for \verb+\cite{...}+: \cite{bib1}. Another example for \verb+\citep{...}+: \citep{bib2}. For author-year citation mode, \verb+\cite{...}+ prints Jones et al. (1990) and \verb+\citep{...}+ prints (Jones et al., 1990).
+
+All cited bib entries are printed at the end of this article: \cite{bib3}, \cite{bib4}, \cite{bib5}, \cite{bib6}, \cite{bib7}, \cite{bib8}, \cite{bib9}, \cite{bib10}, \cite{bib11}, \cite{bib12} and \cite{bib13}.
+
+
+\section{Examples for theorem like environments}\label{sec10}
+
+For theorem like environments, we require \verb+amsthm+ package. There are three types of predefined theorem styles exists---\verb+thmstyleone+, \verb+thmstyletwo+ and \verb+thmstylethree+ 
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+\bigskip
+\begin{tabular}{|l|p{19pc}|}
+\hline
+\verb+thmstyleone+ \& Numbered, theorem head in bold font and theorem text in italic style \\\hline
+\verb+thmstyletwo+ \& Numbered, theorem head in roman font and theorem text in italic style \\\hline
+\verb+thmstylethree+ \& Numbered, theorem head in bold font and theorem text in roman style \\\hline
+\end{tabular}
+\bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+For mathematics journals, theorem styles can be included as shown in the following examples:
+
+\begin{theorem}[Theorem subhead]\label{thm1}
+Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
+Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
+Example theorem text. 
+\end{theorem}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+\begin{proposition}
+Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
+Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
+\end{proposition}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+\begin{example}
+Phasellus adipiscing semper elit. Proin fermentum massa
+ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
+at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
+\end{example}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+\begin{remark}
+Phasellus adipiscing semper elit. Proin fermentum massa
+ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
+at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
+\end{remark}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+\begin{definition}[Definition sub head]
+Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. 
+\end{definition}
+
+Additionally a predefined ``proof'' environment is available: \verb+\begin{proof}+ \verb+...+ \verb+\end{proof}+. This prints a ``Proof'' head in italic font style and the ``body text'' in roman font style with an open square at the end of each proof environment. 
+
+\begin{proof}
+Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
+\end{proof}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+\begin{proof}[Proof of Theorem~{\upshape\ref{thm1}}]
+Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
+\end{proof}
+
+\noindent
+For a quote environment, use \verb+\begin{quote}...\end{quote}+
+\begin{quote}
+Quoted text example. Aliquam porttitor quam a lacus. Praesent vel arcu ut tortor cursus volutpat. In vitae pede quis diam bibendum placerat. Fusce elementum
+convallis neque. Sed dolor orci, scelerisque ac, dapibus nec, ultricies ut, mi. Duis nec dui quis leo sagittis commodo.
+\end{quote}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text (refer Figure~\ref{fig1}). Sample body text. Sample body text. Sample body text (refer Table~\ref{tab3}). 
+
+\section{Methods}\label{sec11}
+
+Topical subheadings are allowed. Authors must ensure that their Methods section includes adequate experimental and characterization data necessary for others in the field to reproduce their work. Authors are encouraged to include RIIDs where appropriate. 
+
+\textbf{Ethical approval declarations} (only required where applicable) Any article reporting experiment/s carried out on (i)~live vertebrate (or higher invertebrates), (ii)~humans or (iii)~human samples must include an unambiguous statement within the methods section that meets the following requirements: 
+
+\begin{enumerate}[1.]
+\item Approval: a statement which confirms that all experimental protocols were approved by a named institutional and/or licensing committee. Please identify the approving body in the methods section
+
+\item Accordance: a statement explicitly saying that the methods were carried out in accordance with the relevant guidelines and regulations
+
+\item Informed consent (for experiments involving humans or human tissue samples): include a statement confirming that informed consent was obtained from all participants and/or their legal guardian/s
+\end{enumerate}
+
+If your manuscript includes potentially identifying patient/participant information, or if it describes human transplantation research, or if it reports results of a clinical trial then  additional information will be required. Please visit (\url{https://www.nature.com/nature-research/editorial-policies}) for Nature Portfolio journals, (\url{https://www.springer.com/gp/authors-editors/journal-author/journal-author-helpdesk/publishing-ethics/14214}) for Springer Nature journals, or (\url{https://www.biomedcentral.com/getpublished/editorial-policies\#ethics+and+consent}) for BMC.
+
+\section{Discussion}\label{sec12}
+
+Discussions should be brief and focused. In some disciplines use of Discussion or `Conclusion' is interchangeable. It is not mandatory to use both. Some journals prefer a section `Results and Discussion' followed by a section `Conclusion'. Please refer to Journal-level guidance for any specific requirements. 
+
+\section{Conclusion}\label{sec13}
+
+Conclusions may be used to restate your hypothesis or research question, restate your major findings, explain the relevance and the added value of your work, highlight any limitations of your study, describe future directions for research and recommendations. 
+
+In some disciplines use of Discussion or 'Conclusion' is interchangeable. It is not mandatory to use both. Please refer to Journal-level guidance for any specific requirements. 
+
+\backmatter
+
+\bmhead{Supplementary information}
+
+If your article has accompanying supplementary file/s please state so here. 
+
+Authors reporting data from electrophoretic gels and blots should supply the full unprocessed scans for key as part of their Supplementary information. This may be requested by the editorial team/s if it is missing.
+
+Please refer to Journal-level guidance for any specific requirements.
+
+\bmhead{Acknowledgements}
+
+Acknowledgements are not compulsory. Where included they should be brief. Grant or contribution numbers may be acknowledged.
+
+Please refer to Journal-level guidance for any specific requirements.
+
+\section*{Declarations}
+
+Some journals require declarations to be submitted in a standardised format. Please check the Instructions for Authors of the journal to which you are submitting to see if you need to complete this section. If yes, your manuscript must contain the following sections under the heading `Declarations':
+
+\begin{itemize}
+\item Funding
+\item Conflict of interest/Competing interests (check journal-specific guidelines for which heading to use)
+\item Ethics approval and consent to participate
+\item Consent for publication
+\item Data availability 
+\item Materials availability
+\item Code availability 
+\item Author contribution
+\end{itemize}
+
+\noindent
+If any of the sections are not relevant to your manuscript, please include the heading and write `Not applicable' for that section. 
+
+%%===================================================%%
+%% For presentation purpose, we have included        %%
+%% \bigskip command. Please ignore this.             %%
+%%===================================================%%
+\bigskip
+\begin{flushleft}%
+Editorial Policies for:
+
+\bigskip\noindent
+Springer journals and proceedings: \url{https://www.springer.com/gp/editorial-policies}
+
+\bigskip\noindent
+Nature Portfolio journals: \url{https://www.nature.com/nature-research/editorial-policies}
+
+\bigskip\noindent
+\textit{Scientific Reports}: \url{https://www.nature.com/srep/journal-policies/editorial-policies}
+
+\bigskip\noindent
+BMC journals: \url{https://www.biomedcentral.com/getpublished/editorial-policies}
+\end{flushleft}
+
+\begin{appendices}
+
+\section{Section title of first appendix}\label{secA1}
+
+An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
+
+%%=============================================%%
+%% For submissions to Nature Portfolio Journals %%
+%% please use the heading ``Extended Data''.   %%
+%%=============================================%%
+
+%%=============================================================%%
+%% Sample for another appendix section			       %%
+%%=============================================================%%
+
+%% \section{Example of another appendix section}\label{secA2}%
+%% Appendices may be used for helpful, supporting or essential material that would otherwise 
+%% clutter, break up or be distracting to the text. Appendices can consist of sections, figures, 
+%% tables and equations etc.
+
+\end{appendices}
+
+%%===========================================================================================%%
+%% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   %%
+%% system, please include the references within the manuscript file itself. You may do this  %%
+%% by copying the reference list from your .bbl file, paste it into the main manuscript .tex %%
+%% file, and delete the associated \verb+\bibliography+ commands.                            %%
+%%===========================================================================================%%
+
+\bibliography{sn-bibliography}% common bib file
+%% if required, the content of .bbl file can be included here once bbl is generated
+%%\input sn-article.bbl
+
+
+\end{document}
